@@ -1,6 +1,6 @@
 # assettokavsa
 
-**Browser-based Tokyo Shutoko C1 night-driving simulator built from scratch in Rust, WebGPU (`wgpu`), and WebAssembly — with real-time multiplayer.**
+**Browser-based driving simulator built from scratch in Rust, WebGPU (`wgpu`), and WebAssembly — with real-time multiplayer.**
 
 **[Play Live Demo → assettokavsa.vercel.app](https://assettokavsa.vercel.app)** *(requires a WebGPU-capable desktop browser such as Chrome or Edge)*
 
