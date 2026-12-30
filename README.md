@@ -62,7 +62,7 @@
 | Steer | `A` / `D` (or `←` / `→`) |
 | Shift Up / Down | `E` / `Q` |
 | Headlights (Off / Low / High) | `L` |
-| Cycle Camera | `C` |
+| Cycle Camera | `C` / `Tab` |
 | Reset Car | `R` |
 
 Gamepad (Xbox / DualSense) steering, triggers, shifting, and vibration are supported out of the box.
