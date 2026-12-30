@@ -1,5 +1,5 @@
 {
-  "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua",
+  "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua",
   "presetCount": 37,
   "presets": [
     {
@@ -18,7 +18,7 @@
         "tempAir": -3.0,
         "tempRoad": 0.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 4"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 4"
     },
     {
       "name": "thunderstorm",
@@ -36,7 +36,7 @@
         "tempAir": -5.0,
         "tempRoad": -2.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 5"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 5"
     },
     {
       "name": "heavy_thunderstorm",
@@ -54,7 +54,7 @@
         "tempAir": -8.0,
         "tempRoad": -4.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 6"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 6"
     },
     {
       "name": "light_drizzle",
@@ -72,7 +72,7 @@
         "tempAir": -2.0,
         "tempRoad": -2.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 7"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 7"
     },
     {
       "name": "drizzle",
@@ -90,7 +90,7 @@
         "tempAir": -4.0,
         "tempRoad": -4.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 8"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 8"
     },
     {
       "name": "heavy_drizzle",
@@ -108,7 +108,7 @@
         "tempAir": -6.0,
         "tempRoad": -6.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 9"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 9"
     },
     {
       "name": "light_rain",
@@ -126,7 +126,7 @@
         "tempAir": -2.0,
         "tempRoad": -4.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 10"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 10"
     },
     {
       "name": "rain",
@@ -144,7 +144,7 @@
         "tempAir": -4.0,
         "tempRoad": -6.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 11"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 11"
     },
     {
       "name": "heavy_rain",
@@ -162,7 +162,7 @@
         "tempAir": -6.0,
         "tempRoad": -8.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 12"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 12"
     },
     {
       "name": "light_snow",
@@ -180,7 +180,7 @@
         "tempAir": -8.0,
         "tempRoad": -10.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 13"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 13"
     },
     {
       "name": "snow",
@@ -198,7 +198,7 @@
         "tempAir": -10.0,
         "tempRoad": -12.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 14"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 14"
     },
     {
       "name": "heavy_snow",
@@ -216,7 +216,7 @@
         "tempAir": -12.0,
         "tempRoad": -15.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 15"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 15"
     },
     {
       "name": "light_sleet",
@@ -234,7 +234,7 @@
         "tempAir": -8.0,
         "tempRoad": -10.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 16"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 16"
     },
     {
       "name": "sleet",
@@ -252,7 +252,7 @@
         "tempAir": -10.0,
         "tempRoad": -12.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 17"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 17"
     },
     {
       "name": "heavy_sleet",
@@ -270,7 +270,7 @@
         "tempAir": -12.0,
         "tempRoad": -15.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 18"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 18"
     },
     {
       "name": "clear",
@@ -288,7 +288,7 @@
         "tempAir": 4.0,
         "tempRoad": 8.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 19"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 19"
     },
     {
       "name": "few_clouds",
@@ -306,7 +306,7 @@
         "tempAir": 2.0,
         "tempRoad": 6.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 20"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 20"
     },
     {
       "name": "scattered_clouds",
@@ -324,7 +324,7 @@
         "tempAir": 0.0,
         "tempRoad": 4.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 21"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 21"
     },
     {
       "name": "broken_clouds",
@@ -342,7 +342,7 @@
         "tempAir": -2.0,
         "tempRoad": -2.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 22"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 22"
     },
     {
       "name": "overcast_clouds",
@@ -360,7 +360,7 @@
         "tempAir": -4.0,
         "tempRoad": -6.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 23"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 23"
     },
     {
       "name": "fog",
@@ -378,7 +378,7 @@
         "tempAir": -6.0,
         "tempRoad": -8.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 24"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 24"
     },
     {
       "name": "mist",
@@ -396,7 +396,7 @@
         "tempAir": -2.0,
         "tempRoad": 0.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 25"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 25"
     },
     {
       "name": "smoke",
@@ -414,7 +414,7 @@
         "tempAir": 0.0,
         "tempRoad": 2.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 26"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 26"
     },
     {
       "name": "haze",
@@ -432,7 +432,7 @@
         "tempAir": 2.0,
         "tempRoad": 5.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 27"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 27"
     },
     {
       "name": "sand",
@@ -450,7 +450,7 @@
         "tempAir": 4.0,
         "tempRoad": 10.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 28"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 28"
     },
     {
       "name": "dust",
@@ -468,7 +468,7 @@
         "tempAir": 3.0,
         "tempRoad": 8.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 29"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 29"
     },
     {
       "name": "squalls",
@@ -486,7 +486,7 @@
         "tempAir": -5.0,
         "tempRoad": -5.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 30"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 30"
     },
     {
       "name": "tornado",
@@ -504,7 +504,7 @@
         "tempAir": -8.0,
         "tempRoad": -10.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 31"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 31"
     },
     {
       "name": "hurricane",
@@ -522,7 +522,7 @@
         "tempAir": -10.0,
         "tempRoad": -10.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 32"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 32"
     },
     {
       "name": "windy",
@@ -540,7 +540,7 @@
         "tempAir": -1.0,
         "tempRoad": 0.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 35"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 35"
     },
     {
       "name": "hail",
@@ -558,7 +558,7 @@
         "tempAir": -10.0,
         "tempRoad": -15.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 36"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 36"
     },
     {
       "name": "no_clouds",
@@ -576,7 +576,7 @@
         "tempAir": 5.0,
         "tempRoad": 10.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 37"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 37"
     },
     {
       "name": "random_dry",
@@ -594,7 +594,7 @@
         "tempAir": 0.0,
         "tempRoad": 0.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 38"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 38"
     },
     {
       "name": "random_rainy",
@@ -612,7 +612,7 @@
         "tempAir": -5.0,
         "tempRoad": -5.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 39"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 39"
     },
     {
       "name": "random_bad",
@@ -630,7 +630,7 @@
         "tempAir": -10.0,
         "tempRoad": -10.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 40"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 40"
     },
     {
       "name": "empty",
@@ -648,7 +648,7 @@
         "tempAir": 0.0,
         "tempRoad": 0.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 41"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 41"
     },
     {
       "name": "cm",
@@ -666,7 +666,7 @@
         "tempAir": 0.0,
         "tempRoad": 0.0
       },
-      "source": "/Users/emrekavsa/Downloads/Pure 3.59 Lowres/Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 42"
+      "source": "Pure 3.59/apps/lua/PurePlanner/settings/settings_defaults.lua: 42"
     }
   ]
 }
