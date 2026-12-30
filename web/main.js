@@ -20,6 +20,7 @@ import { CSP_WEATHER_OPTIONS, makeNebulaTexture, normalizeWeatherName, PURE_WEAT
 import { roomSpots } from "./room-spawn.js";
 import { Haptics } from "./haptics.js";
 import { MultiplayerClient, sanitizePlayerName, sanitizeRoomCode } from "./multiplayer.js";
+import { initI18n, t, getLang, onLangChange } from "./i18n.js";
 
 // scene.js: Pure yıldız haritası + prosedürel nebula, ham RGBA (flipY=false) olarak Rust gökyüzüne verilir.
 async function loadSkyTextures(engine) {
@@ -80,6 +81,7 @@ const canvas = document.getElementById("world");
 const loadingEl = document.getElementById("loading");
 const loadingLabel = document.getElementById("loading-label");
 const $ = (id) => document.getElementById(id);
+initI18n();
 
 // WorldEnvironment (referans) çıktılarını Rust motoruna aktarır: gökyüzü, ışıklar, sis.
 const rgb = (c) => [c.r, c.g, c.b];
@@ -614,7 +616,7 @@ async function main() {
       startingSpawn = true;
       skinSelect.disabled = startBtn.disabled = true;
       startBtn.dataset.state = "preparing";
-      startBtn.textContent = "Kaplama yükleniyor…";
+      startBtn.textContent = t("menu.skin_loading");
       try {
         loadedSkin = null;
         engine.clear_car();
@@ -624,12 +626,12 @@ async function main() {
         mp.sendSkin(skinId);
       } catch (err) {
         console.error(err);
-        showToast("Kaplama yüklenemedi. Tekrar dene.");
+        showToast(t("toast.skin_fail"));
         return;
       } finally {
         startingSpawn = false;
         startBtn.dataset.state = "ready";
-        startBtn.textContent = "Oyna";
+        startBtn.textContent = t("menu.play");
         syncRoomControls();
       }
       if (mode !== "menu" && mode !== "paused") return;
@@ -646,7 +648,7 @@ async function main() {
     startingSpawn = true;
     startBtn.disabled = true;
     if (room) syncRoomControls();
-    startBtn.textContent = "Hazırlanıyor…";
+    startBtn.textContent = t("menu.warming");
     startBtn.dataset.state = "preparing";
     try {
       // Existing collision jobs finish through map.update even while spawning.
@@ -673,8 +675,8 @@ async function main() {
           position = spots[0] ?? origin;
         }
         if (epoch !== sessionEpoch || room !== roomSettings) return;
-        if (!position) throw new Error(reserved ? "Başlangıç yerin dolu. Biraz sonra tekrar dene." : "Boş başlangıç yeri yok.");
-        if (!spots.some(s => s.every((v, i) => v === position[i]))) throw new Error("Başlangıç yeri doğrulanamadı.");
+        if (!position) throw new Error(reserved ? t("mp.err.spot_busy") : t("mp.err.spot_none"));
+        if (!spots.some(s => s.every((v, i) => v === position[i]))) throw new Error(t("mp.err.spot_invalid"));
         room.spots.set(targetName, position);
       }
       engine.set_spawn_override(...position, heading);
@@ -691,7 +693,7 @@ async function main() {
         syncRoomOptionControls();
       }
       if (!recovering || mode === "playing") setMode("playing");
-      showToast(recovering ? "Araç başlangıç noktasına döndü." : "");
+      showToast(recovering ? t("toast.recovered") : "");
     } catch (err) {
       if (epoch !== sessionEpoch || room !== roomSettings) return;
       // Başarısız kurtarma denemesi beklemesin: hemen yeniden denensin.
@@ -705,7 +707,7 @@ async function main() {
       }
     } finally {
       startingSpawn = false;
-      startBtn.textContent = "Oyna";
+      startBtn.textContent = t("menu.play");
       startBtn.dataset.state = "ready";
       syncRoomControls();
     }
@@ -715,8 +717,12 @@ async function main() {
   const openSettings = () => { settingsFrom = mode === "paused" ? "paused" : "menu"; setMode("settings"); $("settings-done").focus(); };
   const closeSettings = () => { if (mode !== "settings") return; setMode(settingsFrom === "paused" ? "paused" : "menu"); };
   const startBtn = $("start");
-  startBtn.textContent = "Oyna";
+  startBtn.textContent = t("menu.play");
   startBtn.dataset.state = "ready";
+  onLangChange(() => {
+    if (startBtn.dataset.state === "ready") startBtn.textContent = t("menu.play");
+    else if (startBtn.dataset.state === "warming" || startBtn.dataset.state === "preparing") startBtn.textContent = t("menu.warming");
+  });
   startBtn.addEventListener("click", startGame);
   $("settings-open").addEventListener("click", openSettings);
   $("pause-settings").addEventListener("click", openSettings);
@@ -834,7 +840,7 @@ async function main() {
     respawn.querySelector("form").onsubmit = async e => {
       e.preventDefault();
       if (startingSpawn) return;
-      $("respawn-status").textContent = "Hazırlanıyor…";
+      $("respawn-status").textContent = t("menu.warming");
       await startGame(destination.value);
     };
     $("garage-spawn-row").hidden = list.length < 2;
@@ -899,11 +905,10 @@ async function main() {
   // ---- Sağ uygulama çubuğu paneller: referans modülleri doğrudan kullanılır ----
   let camMode = 0;
   const views = ["cockpit", "chase", "bonnet", "bumper", "exterior"];
-  const cameraLabels = ["Kokpit", "Takip kamerası", "Kaput kamerası", "Tampon kamerası"];
   function changeView(orbit = false) {
     camMode = engine.cycle_camera(orbit);
     canvas.dataset.view = views[camMode];
-    if (!orbit) showToast(cameraLabels[camMode]);
+    if (!orbit) showToast(t(`cam.${camMode}`));
   }
   canvas.dataset.view = views[camMode];
   canvas.addEventListener("wheel", e => {
@@ -1116,7 +1121,7 @@ async function main() {
   };
   const spawnSelect = $("spawn-point");
   const roomStatus = $("mp-status");
-  const DEFAULT_MP_HINT = "Oyuncu adını girip oda kur veya kodla katıl";
+  const defaultMpHint = () => t("mp.hint");
   const setMpStatus = (text, isError = false) => {
     if (!roomStatus) return;
     roomStatus.textContent = text;
@@ -1166,7 +1171,7 @@ async function main() {
     if (!multi && (roomPending || mp.roomCode || mp.ws)) mp.leave();
     if (!multi && roomSettings) applyRoom(null);
     if (!multi && !roomSettings) spawnSelect.value = selectedSpawnName;
-    if (multi && !roomSettings && !roomPending) setMpStatus(DEFAULT_MP_HINT, false);
+    if (multi && !roomSettings && !roomPending) setMpStatus(defaultMpHint(), false);
     syncRoomControls();
   };
   // Remote skin: apply the id immediately for color, then ensure textures.
@@ -1202,7 +1207,7 @@ async function main() {
   mp.onRoomChange = (st) => {
     // Yeniden bağlanma denemesi sürerken oda durumunu koru; yıkma, yalnız bilgi ver.
     if (st.reconnecting) {
-      setMpStatus("Bağlantı koptu, yeniden bağlanılıyor…", false);
+      setMpStatus(t("mp.reconnecting"), false);
       syncMpHud(st);
       return;
     }
@@ -1225,10 +1230,10 @@ async function main() {
       if (st.disconnected && wasInDrive) {
         setMode("menu");
         setMpMode(true);
-        setMpStatus("Oda bağlantısı kesildi.", true);
+        setMpStatus(t("mp.disconnected"), true);
         return;
       }
-      setMpStatus(st.disconnected ? "Oda bağlantısı kesildi." : DEFAULT_MP_HINT, !!st.disconnected);
+      setMpStatus(st.disconnected ? t("mp.disconnected") : defaultMpHint(), !!st.disconnected);
       syncMpHud(st);
       return;
     }
@@ -1261,25 +1266,30 @@ async function main() {
       }
     }
     if (st.roomCode && roomSettings && st.peerCount === roomSettings.peerCount && !st.settings) {
-      setMpStatus(`ODA ${st.roomCode} · ${st.peerCount} oyuncu · ${st.rttMs} ms`, false);
+      setMpStatus(t("mp.room_status", { code: st.roomCode, count: st.peerCount, rtt: st.rttMs }), false);
       syncMpHud(st);
       return;
     }
     if (roomSettings) roomSettings.peerCount = st.peerCount;
-    if (st.roomCode) setMpStatus(`ODA ${st.roomCode} · ${st.peerCount} oyuncu · ${st.rttMs} ms`, false);
-    else if (!roomPending && roomStatus?.dataset.error !== "true") setMpStatus(DEFAULT_MP_HINT, false);
+    if (st.roomCode) setMpStatus(t("mp.room_status", { code: st.roomCode, count: st.peerCount, rtt: st.rttMs }), false);
+    else if (!roomPending && roomStatus?.dataset.error !== "true") setMpStatus(defaultMpHint(), false);
     syncMpHud(st);
   };
+  onLangChange(() => {
+    const st = mp.status();
+    if (st?.roomCode) setMpStatus(t("mp.room_status", { code: st.roomCode, count: st.peerCount, rtt: st.rttMs }), false);
+    else if (!roomPending && roomStatus?.dataset.error !== "true") setMpStatus(defaultMpHint(), false);
+  });
   $("mp-mode-single").addEventListener("click", () => setMpMode(false));
   $("mp-mode-multi").addEventListener("click", () => setMpMode(true));
   mpLeaveBtn?.addEventListener("click", () => {
     if (startingSpawn || roomPending) return;
     mp.leave();
     if (roomSettings) applyRoom(null);
-    setMpStatus("Odadan ayrıldın. Yeni oda kur veya kodla katıl.", false);
+    setMpStatus(t("mp.left"), false);
   });
   mpNameInput?.addEventListener("input", () => {
-    if (roomStatus?.dataset.error === "true") setMpStatus(DEFAULT_MP_HINT, false);
+    if (roomStatus?.dataset.error === "true") setMpStatus(defaultMpHint(), false);
   });
   mpNameInput?.addEventListener("blur", () => {
     const cleaned = sanitizePlayerName(mpNameInput.value);
@@ -1292,36 +1302,36 @@ async function main() {
   mpCodeInput?.addEventListener("input", () => {
     const cleaned = sanitizeRoomCode(mpCodeInput.value);
     if (mpCodeInput.value !== cleaned) mpCodeInput.value = cleaned;
-    if (roomStatus?.dataset.error === "true") setMpStatus(DEFAULT_MP_HINT, false);
+    if (roomStatus?.dataset.error === "true") setMpStatus(defaultMpHint(), false);
   });
   const enterRoom = async (create) => {
     if (roomPending || roomSettings || startingSpawn) return;
     const name = sanitizePlayerName(mpNameInput?.value ?? "");
     if (mpNameInput) mpNameInput.value = name;
     if (!name) {
-      setMpStatus("Önce oyuncu adını gir.", true);
+      setMpStatus(t("mp.err.name_empty"), true);
       mpNameInput?.focus();
       return;
     }
     if ([...name].length < 2) {
-      setMpStatus("Oyuncu adı en az 2 karakter olmalı.", true);
+      setMpStatus(t("mp.err.name_short"), true);
       mpNameInput?.focus();
       return;
     }
     const code = sanitizeRoomCode(mpCodeInput?.value ?? "");
     if (mpCodeInput) mpCodeInput.value = code;
     if (!create && code.length !== 4) {
-      setMpStatus("4 haneli oda kodunu gir.", true);
+      setMpStatus(t("mp.err.code_len"), true);
       mpCodeInput?.focus();
       return;
     }
     try { localStorage.setItem("nightdrive-mp-name", name); } catch {}
     roomPending = true;
     syncRoomControls();
-    setMpStatus(create ? "Oda açılıyor…" : "Odaya katılınıyor…", false);
+    setMpStatus(create ? t("mp.opening") : t("mp.joining"), false);
     const slowConnection = setTimeout(() => {
       if (multiSelected && roomPending && !mp.connected)
-        setMpStatus("Sunucuya bağlanılıyor… İlk bağlantı biraz sürebilir.", false);
+        setMpStatus(t("mp.connecting_slow"), false);
     }, 4000);
     try {
       // Resolve the local paint color from skins.json before the relay
@@ -1334,7 +1344,7 @@ async function main() {
       const settings = st.settings;
       if (!settings || !Array.from(spawnSelect.options).some(o => o.value === settings.spawn)) {
         mp.leave();
-        throw new Error("Odanın başlangıç noktası bu sürümde yok.");
+        throw new Error(t("mp.err.spawn_missing"));
       }
       applyRoom({
         guest: !create, spawned: false, spots: new Map(),
@@ -1611,17 +1621,17 @@ async function main() {
       const current = engine.tyre_indices()[0];
       const next = compounds[(compounds.findIndex(c => c.index === current) + 1) % compounds.length];
       if (next && engine.set_tyre_compound(next.index)) {
-        showToast("LASTİK " + next.name.toLocaleUpperCase("tr-TR"));
-      } else showToast("Lastik değiştirilemedi");
+        showToast(t("toast.tyre", { name: next.name.toLocaleUpperCase(getLang() === "tr" ? "tr-TR" : "en-US") }));
+      } else showToast(t("toast.tyre_fail"));
     }
     if (e.code === "KeyL") {
       headlightMode = engine.cycle_headlights();
-      showToast(["FARLAR KAPALI", "KISA FAR", "UZUN FAR"][headlightMode]);
+      showToast(t(`toast.lights.${headlightMode}`));
     }
     if (e.code === "KeyV" || e.code === "KeyB") {
       wiperMode = e.code === "KeyB" ? Math.min(2, wiperMode + 1) : Math.max(0, wiperMode - 1);
       try { localStorage.setItem("nightdrive-wiper-mode", String(wiperMode)); } catch {}
-      showToast(["SİLECEK OTO", "SİLECEK YAVAŞ", "SİLECEK HIZLI"][wiperMode]);
+      showToast(t(`toast.wipers.${wiperMode}`));
     }
     if (e.code === "KeyZ") {
       signal = signal === -1 ? 0 : -1;
@@ -1824,7 +1834,7 @@ async function main() {
         } else {
           if (pad.lights) {
             headlightMode = engine.cycle_headlights();
-            showToast(["FARLAR KAPALI", "KISA FAR", "UZUN FAR"][headlightMode]);
+            showToast(t(`toast.lights.${headlightMode}`));
           }
           if (pad.view) {
             changeView();

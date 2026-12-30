@@ -1,6 +1,7 @@
 const MAX_TRAFFIC = 32;
 const DEFAULT_TRAFFIC = 32;
 import { makePopupDraggable } from "./vendor/src/ui/popup-drag.js";
+import { t, onLangChange } from "./i18n.js";
 
 const STORE = "nightdrive-traffic";
 
@@ -30,10 +31,10 @@ export function mountTrafficPlanner({ getTraffic, getPlayer, onOpen, onClose }) 
   } catch {}
 
   function apply(traffic = getTraffic()) {
-    enabledValue.textContent = `Trafik: ${enabled.checked ? "açık" : "kapalı"}`;
-    value.textContent = `Yoğunluk: ${density.value}`;
-    paceValue.textContent = `Hız: ${pace.value}%`;
-    aggressionValue.textContent = `Sürüş tarzı: ${aggression.value}%`;
+    enabledValue.textContent = enabled.checked ? t("traffic.on") : t("traffic.off");
+    value.textContent = t("traffic.density", { val: density.value });
+    paceValue.textContent = t("traffic.pace", { val: pace.value });
+    aggressionValue.textContent = t("traffic.aggression", { val: aggression.value });
     if (!traffic) return;
     traffic.enabled = enabled.checked;
     traffic.count = Number(density.value);
@@ -45,6 +46,7 @@ export function mountTrafficPlanner({ getTraffic, getPlayer, onOpen, onClose }) 
 
   function save() {
     apply();
+  onLangChange(() => apply());
     try {
       localStorage.setItem(STORE, JSON.stringify({
         enabled: enabled.checked, count: Number(density.value),
@@ -99,5 +101,6 @@ export function mountTrafficPlanner({ getTraffic, getPlayer, onOpen, onClose }) 
   });
   makePopupDraggable(panel, panel.querySelector("header"));
   apply();
+  onLangChange(() => apply());
   return { apply, close };
 }
