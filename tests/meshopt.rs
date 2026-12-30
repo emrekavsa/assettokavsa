@@ -11,7 +11,7 @@ fn fnv(b: &[u8]) -> String {
     format!("{h:x}")
 }
 
-const ROOT: &str = "/Users/emrekavsa/Projects/shutoko-nightdrive-rs/web/public/";
+const ROOT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/web/public/");
 
 #[test]
 fn meshopt_matches_production_decoder() {

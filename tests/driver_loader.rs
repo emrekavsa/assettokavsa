@@ -55,7 +55,7 @@ fn close(a: &Value, b: &Value, path: &str) -> Result<(), String> {
 
 #[test]
 fn driver_loader_matches_reference_js() {
-    let root = "/Users/emrekavsa/Projects/shutoko-nightdrive-rs/web/public/cars/bkxhm-nissan-gtr-21-rb-kit/";
+    let root = concat!(env!("CARGO_MANIFEST_DIR"), "/web/public/cars/bkxhm-nissan-gtr-21-rb-kit/");
     let read = |p: &str| std::fs::read(format!("{root}{p}")).unwrap();
     let meta: Value = serde_json::from_slice(&read("car.json")).unwrap();
     let anims = car_loader::decode_car_animations(&gzip::gunzip(&read("animations.bin.gz")).unwrap()).unwrap();
