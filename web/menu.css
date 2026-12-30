@@ -74,8 +74,20 @@
   box-shadow: none;
   text-shadow: none;
 }
-#menu #settings-open { color: #bbb; min-height: 36px; }
-#menu #settings-open:hover { color: white; }
+#menu .menu-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+#menu #settings-open, #menu #lang-toggle { color: #bbb; min-height: 36px; cursor: pointer; }
+#menu #settings-open:hover, #menu #lang-toggle:hover { color: white; }
+#menu #lang-toggle {
+  font-size: 13px;
+  letter-spacing: .06em;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  min-height: 28px;
+}
 #menu .garage-car {
   display: block;
   min-height: 0;
