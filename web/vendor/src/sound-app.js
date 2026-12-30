@@ -1,3 +1,5 @@
+import { t, onLangChange } from "../../i18n.js";
+
 // Ses uygulaması: kategori başına kaydırıcılar (Assetto'daki ses menüsü gibi). Değerler tarayıcıda saklanır.
 export const SOUND_CHANNELS = [
   ["master", "Genel", 100],
@@ -20,27 +22,34 @@ export function mountSoundApp({ toggle, panel, onChange, onOpen, onClose }) {
   const mix = readSoundMix();
   const list = panel.querySelector("[data-sound-list]");
   const rows = new Map();
-  for (const [key, label] of SOUND_CHANNELS) {
+  for (const [key] of SOUND_CHANNELS) {
     const row = document.createElement("label");
     row.className = "mini-row";
-    row.innerHTML = `<input type="range" min="0" max="150" step="5" value="${mix[key]}" aria-label="${label} ses düzeyi"><output>${label}: ${mix[key]}%</output>`;
+    const label = () => t(`sound.${key}`);
+    row.innerHTML = `<input type="range" min="0" max="150" step="5" value="${mix[key]}" aria-label="${label()}"><output>${label()}: ${mix[key]}%</output>`;
     const input = row.querySelector("input"), output = row.querySelector("output");
     input.addEventListener("input", () => {
       mix[key] = Number(input.value);
-      output.textContent = `${label}: ${mix[key]}%`;
+      output.textContent = `${label()}: ${mix[key]}%`;
       try { localStorage.setItem(STORE, JSON.stringify(mix)); } catch { /* kayıt yok */ }
       onChange?.(mix);
     });
     rows.set(key, { input, output, label });
     list.append(row);
   }
+  onLangChange(() => {
+    for (const [key, row] of rows) {
+      row.input.setAttribute("aria-label", row.label());
+      row.output.textContent = `${row.label()}: ${mix[key]}%`;
+    }
+  });
   const reset = panel.querySelector("[data-sound-reset]");
   reset?.addEventListener("click", () => {
     for (const [key,, fallback] of SOUND_CHANNELS) {
       mix[key] = fallback;
       const row = rows.get(key);
       row.input.value = String(fallback);
-      row.output.textContent = `${row.label}: ${fallback}%`;
+      row.output.textContent = `${row.label()}: ${fallback}%`;
       row.input.dispatchEvent(new Event("input"));
     }
     try { localStorage.setItem(STORE, JSON.stringify(mix)); } catch { /* kayıt yok */ }
