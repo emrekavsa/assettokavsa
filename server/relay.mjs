@@ -6,6 +6,7 @@ import crypto from "node:crypto";
 
 const PORT = Number(process.env.PORT || process.env.RELAY_PORT || 8782);
 const HOST = process.env.RELAY_HOST || (process.env.PORT ? "0.0.0.0" : "127.0.0.1");
+const IS_PRODUCTION = Boolean(process.env.PORT);
 const MAX_ROOM_PLAYERS = 12;
 const MAX_ROOMS = 200;
 const MAX_CONNECTIONS_PER_IP = 16;
@@ -360,16 +361,28 @@ const server = http.createServer((req, res) => {
   res.end(JSON.stringify({ ok: true, rooms: rooms.size }));
 });
 
+function clientIp(req, socket) {
+  if (IS_PRODUCTION) {
+    const xff = req.headers["x-forwarded-for"];
+    if (typeof xff === "string" && xff.trim()) {
+      const parts = xff.split(",").map((s) => s.trim()).filter(Boolean);
+      if (parts.length) return parts[parts.length - 1];
+    }
+  }
+  return socket.remoteAddress || "unknown";
+}
+
 server.on("upgrade", (req, socket) => {
   const key = req.headers["sec-websocket-key"];
   const origin = req.headers.origin;
-  const ip = String(req.headers["x-forwarded-for"] || socket.remoteAddress || "unknown").split(",")[0].trim();
-  const isLoopback = ip === "127.0.0.1" || ip === "::1" || ip === "::ffff:127.0.0.1";
+  const remote = socket.remoteAddress || "";
+  const isLoopback = !IS_PRODUCTION && (remote === "127.0.0.1" || remote === "::1" || remote === "::ffff:127.0.0.1");
   if (!key || (origin ? !ALLOWED_ORIGINS.has(origin) : !isLoopback)) {
     socket.write("HTTP/1.1 403 Forbidden\r\n\r\n");
     socket.destroy();
     return;
   }
+  const ip = clientIp(req, socket);
   const activeForIp = ipCounts.get(ip) || 0;
   if (activeForIp >= MAX_CONNECTIONS_PER_IP) {
     socket.write("HTTP/1.1 429 Too Many Requests\r\n\r\n");

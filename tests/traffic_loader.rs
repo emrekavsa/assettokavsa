@@ -68,7 +68,7 @@ impl TrafficSink for Rec {
 
 #[test]
 fn traffic_loader_matches_reference_js() {
-    let root = "/Users/emrekavsa/Projects/shutoko-nightdrive-rs/web/public/traffic/srp-093/fleet/";
+    let root = concat!(env!("CARGO_MANIFEST_DIR"), "/web/public/traffic/srp-093/fleet/");
     let fleet: Value = serde_json::from_slice(&std::fs::read(format!("{root}fleet.json")).unwrap()).unwrap();
     let gz: Vec<String> = fleet["gzipModels"].as_array().unwrap().iter().map(|v| v.as_str().unwrap().to_string()).collect();
     let want: Vec<(String, Vec<Value>)> = serde_json::from_str(include_str!("fixtures/traffic_transcript.json")).unwrap();
