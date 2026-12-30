@@ -1,4 +1,6 @@
 
+import { t, onLangChange } from '../../i18n.js';
+
 const helperOrigin = 'http://127.0.0.1:8794';
 const validCover = /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/;
 const controls = [
@@ -69,13 +71,19 @@ export function connectDeviceMusic(button, status, onTrack) {
     }, retryDelay);
   }
 
-  function disconnect(message, manual = false) {
+  let lastStatusKey = null;
+  function setStatusKey(key) {
+    lastStatusKey = key;
+    status.textContent = key ? t(key) : '';
+  }
+
+  function disconnect(messageKey, manual = false) {
     clearTimeout(watchdog);
     stopRetry();
     connection?.abort();
     connection = null;
-    button.textContent = 'Spotify’ı bağla';
-    status.textContent = message;
+    button.textContent = t('music.connect');
+    setStatusKey(messageKey || null);
     onTrack(null);
     if (manual) {
       setPref('off');
@@ -88,8 +96,8 @@ export function connectDeviceMusic(button, status, onTrack) {
     if (connection) return;
     const controller = new AbortController();
     connection = controller;
-    button.textContent = 'Bağlantıyı kes';
-    if (!quiet) status.textContent = 'Yardımcıya bağlanıyor…';
+    button.textContent = t('music.disconnect');
+    if (!quiet) setStatusKey('music.connecting');
     let cover = null;
     try {
       const response = await fetch(helperOrigin + '/media', {
@@ -108,7 +116,7 @@ export function connectDeviceMusic(button, status, onTrack) {
       let buffer = '';
       while (connection === controller) {
         clearTimeout(watchdog);
-        watchdog = setTimeout(() => disconnect('Müzik bağlantısı kesildi.'), 15000);
+        watchdog = setTimeout(() => disconnect('music.disconnected'), 15000);
         const { done, value } = await reader.read();
         if (done) throw new Error('Media stream closed');
         if (connection !== controller) return;
@@ -118,7 +126,12 @@ export function connectDeviceMusic(button, status, onTrack) {
           const data = JSON.parse(buffer.slice(0, end));
           buffer = buffer.slice(end + 1);
           const track = data.track;
-          status.textContent = data.error ? String(data.error).slice(0, 140) : 'Spotify’a bağlı';
+          if (data.error) {
+            lastStatusKey = null;
+            status.textContent = String(data.error).slice(0, 140);
+          } else {
+            setStatusKey('music.connected');
+          }
           if (typeof track?.title !== 'string') {
             cover = null;
             onTrack(null);
@@ -143,13 +156,16 @@ export function connectDeviceMusic(button, status, onTrack) {
       }
     } catch {
       if (connection === controller) {
-        const hint = quiet && !status.textContent
-          ? 'Spotify yardımcısı bekleniyor…'
-          : 'Spotify masaüstü uygulamasını, yardımcıyı ve tarayıcının yerel bağlantı iznini kontrol et.';
-        disconnect(hint);
+        const hintKey = quiet && !status.textContent ? 'music.waiting' : 'music.check';
+        disconnect(hintKey);
       }
     }
   }
+
+  onLangChange(() => {
+    button.textContent = connection ? t('music.disconnect') : t('music.connect');
+    if (lastStatusKey) status.textContent = t(lastStatusKey);
+  });
 
   button.addEventListener('click', () => {
     if (connection) {

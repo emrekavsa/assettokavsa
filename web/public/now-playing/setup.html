@@ -65,39 +65,70 @@
   </style>
 </head>
 <body>
-  <h1>Spotify nasıl bağlanır?</h1>
+  <h1 id="title">Spotify nasıl bağlanır?</h1>
 
   <ol>
-    <li>
+    <li id="step1">
       Bilgisayarında kurulu değilse <strong><a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js indir ve kur</a></strong>.
       <span class="sub">Sadece ilk seferde bir kez kurulur. Masaüstü Spotify uygulamasının da açık olduğundan emin ol.</span>
     </li>
 
     <li>
-      Bilgisayarında komut penceresini aç, aşağıdaki kodu kopyalayıp yapıştır ve <kbd>Enter</kbd>’a bas:
-      <span class="sub">Windows: Başlat’a <kbd>cmd</kbd> yazıp aç · Mac: <kbd>Cmd + Boşluk</kbd> basıp <kbd>Terminal</kbd> yazıp aç · Linux: Terminal aç</span>
+      <span id="step2-head">Bilgisayarında komut penceresini aç, aşağıdaki kodu kopyalayıp yapıştır ve <kbd>Enter</kbd>’a bas:</span>
+      <span id="step2-sub" class="sub">Windows: Başlat’a <kbd>cmd</kbd> yazıp aç · Mac: <kbd>Cmd + Boşluk</kbd> basıp <kbd>Terminal</kbd> yazıp aç · Linux: Terminal aç</span>
       <div class="box">
         <code id="cmd">node -e "fetch('https://assettokavsa.vercel.app/spotify.mjs').then(r=>r.arrayBuffer()).then(b=>import('data:text/javascript;base64,'+Buffer.from(b).toString('base64')))"</code>
         <button id="copy" type="button">Kopyala</button>
       </div>
     </li>
 
-    <li>
+    <li id="step3">
       Açılan pencereyi kapatmadan oyuna dön ve <strong>Ayarlar → Spotify → Spotify’ı bağla</strong> düğmesine tıkla.
       <span class="sub">Tarayıcı veya işletim sistemi izin sorarsa “İzin ver” seç.</span>
     </li>
   </ol>
 
   <script>
+    const detectLang = () => {
+      try {
+        const p = new URLSearchParams(location.search).get("lang");
+        if (p === "tr" || p === "en") return p;
+      } catch {}
+      try {
+        const saved = localStorage.getItem("nightdrive-lang");
+        if (saved === "tr" || saved === "en") return saved;
+      } catch {}
+      return (navigator.language || "").toLowerCase().startsWith("tr") ? "tr" : "en";
+    };
+    const lang = detectLang();
+    document.documentElement.lang = lang;
+
+    const copy = document.getElementById("copy");
+    const copyLabel = lang === "en" ? "Copy" : "Kopyala";
+    const copiedLabel = lang === "en" ? "Copied" : "Kopyalandı";
+    if (lang === "en") {
+      document.getElementById("title").textContent = "How to connect Spotify";
+      document.getElementById("step1").innerHTML =
+        'If not already installed, <strong><a href="https://nodejs.org/" target="_blank" rel="noopener">download and install Node.js</a></strong>.' +
+        '<span class="sub">Only needed once. Make sure the Spotify desktop app is open.</span>';
+      document.getElementById("step2-head").innerHTML =
+        'Open a terminal on your computer, paste the command below, and press <kbd>Enter</kbd>:';
+      document.getElementById("step2-sub").innerHTML =
+        'Windows: type <kbd>cmd</kbd> in Start · Mac: press <kbd>Cmd + Space</kbd> and open <kbd>Terminal</kbd> · Linux: open Terminal';
+      document.getElementById("step3").innerHTML =
+        'Leave that window open, return to the game, and click <strong>Settings → Spotify → Connect Spotify</strong>.' +
+        '<span class="sub">If your browser or OS asks for local network permission, choose “Allow”.</span>';
+      copy.textContent = copyLabel;
+    }
+
     const base = location.protocol.startsWith("http") ? location.origin : "https://assettokavsa.vercel.app";
     const cmd = document.getElementById("cmd");
-    const copy = document.getElementById("copy");
     cmd.textContent = `node -e "fetch('${base}/spotify.mjs').then(r=>r.arrayBuffer()).then(b=>import('data:text/javascript;base64,'+Buffer.from(b).toString('base64')))"`;
     copy.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(cmd.textContent);
-        copy.textContent = "Kopyalandı";
-        setTimeout(() => { copy.textContent = "Kopyala"; }, 1500);
+        copy.textContent = copiedLabel;
+        setTimeout(() => { copy.textContent = copyLabel; }, 1500);
       } catch {}
     });
   </script>
