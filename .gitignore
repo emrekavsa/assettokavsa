@@ -3,6 +3,10 @@
 /physics/bridge/target/
 # Benchmark ve yerel test çıktıları
 /outputs/
+# Yerel ajan kuralları ve iç port notları (yalnız yerelde tutulur)
+/AGENTS.md
+/CLAUDE.md
+/PORT-GAPS.md
 # Vite derleme çıktısı
 /web/dist/
 # wasm-pack çıktısı: Vercel build için repoda tutulur (sunucular Rust derleyemez)
